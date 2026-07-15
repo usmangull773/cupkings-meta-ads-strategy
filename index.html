@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CupKings — Why Your Pixel Isn't Actually Reporting</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#020912; --card:#f6f6f6; --line:#e6e6e6;
+    --red:#c8102e; --red-tint:rgba(200,16,46,0.08);
+    --green:#1a7a3c; --green-tint:rgba(26,122,60,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:Montserrat,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);}
+  h1,h2{font-family:Montserrat,Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 0 60px;background:var(--bg);}
+
+  header{background:var(--ink);padding:44px 42px 36px;}
+  header .eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#ffb3bf;text-transform:uppercase;margin-bottom:16px;border:1px solid #4a2530;border-radius:20px;padding:5px 14px;}
+  header h1{margin:0 0 14px;font-size:26px;font-weight:700;line-height:1.34;max-width:680px;color:#fff;}
+  header h1 b{color:var(--red);font-weight:800;}
+  header p{margin:0;color:#c7c9cf;font-size:13.5px;max-width:620px;line-height:1.65;}
+
+  section{padding:34px 42px 6px;}
+  .sec-label{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .sec-num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--red-tint);color:var(--red);font-size:11.5px;font-weight:700;flex-shrink:0;border:1px solid var(--red);}
+  h2{font-size:17px;font-weight:700;margin:0;letter-spacing:.01em;color:var(--ink);}
+  p.body{font-size:13.5px;line-height:1.75;color:#3a3a3a;margin:8px 0 20px;}
+  p.body b{color:var(--ink);}
+
+  .finding-box{background:var(--red-tint);border:1px solid var(--red);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:16px 18px;font-size:12.5px;line-height:1.65;margin:14px 0 8px;color:#4a1018;}
+  .finding-box b{color:var(--red);}
+  .finding-box .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:20px;padding:3px 10px;margin-bottom:10px;}
+
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px;}
+  .compare-card{border-radius:0;padding:14px 15px;border:1px solid var(--line);}
+  .compare-card.bad{background:var(--red-tint);border-color:var(--red);}
+  .compare-card.good{background:var(--green-tint);border-color:var(--green);}
+  .compare-card .l{font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;font-weight:700;}
+  .compare-card.bad .l{color:var(--red);}
+  .compare-card.good .l{color:var(--green);}
+  .compare-card .v{font-size:13px;line-height:1.5;color:#2a2a2a;}
+
+  .frame-list{display:flex;flex-direction:column;gap:0;margin:16px 0 8px;border-top:1px solid var(--line);}
+  .frame-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .frame-chip{flex-shrink:0;width:30px;height:30px;border-radius:0;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .frame-body .t{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .frame-body .d{font-size:12.5px;line-height:1.6;color:#4a4a46;}
+  .frame-body .d b{color:var(--ink);}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 20px;}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:14px 15px;}
+  .stat-card .l{font-size:10px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;}
+  .stat-card .v{font-size:16px;font-weight:800;color:var(--red);}
+  .stat-card .s{font-size:10.5px;color:#6b6b6b;margin-top:4px;line-height:1.4;}
+
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:14px 18px;font-size:12.5px;line-height:1.65;margin:6px 0 8px;color:#333;}
+  .note b{color:var(--ink);}
+
+  footer{padding:26px 42px 50px;color:#6b6b6b;font-size:12px;line-height:1.6;border-top:1px solid var(--line);margin:18px 42px 0;}
+  footer b{color:var(--ink);}
+  @media (max-width:700px){.stat-grid,.compare-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Checked cupkings.com.au's live scripts before writing this</div>
+  <h1>Your Pixel Loads. It Just Isn't <b>Actually Reporting</b> Anything.</h1>
+  <p>Aluminium party cups are a fast, impulse-buy, seasonal product, exactly the kind Meta ads are built for. Right now the platform can't see what's happening after the click.</p>
+</header>
+
+<section>
+  <div class="sec-label"><span class="sec-num">1</span><h2>What I actually found checking your site</h2></div>
+  <p class="body">Not a guess. Checked the live network requests firing from cupkings.com.au right now.</p>
+
+  <div class="finding-box">
+    <div class="tag">Pixel not reporting</div>
+    The Meta pixel script (<b>fbevents.js</b>) loads on your site, and the <b>fbq</b> function exists. But checking actual network traffic, there are zero real calls going out to facebook.com/tr, meaning no PageView, ViewContent, AddToCart, or Purchase events are actually reaching Meta right now. Your Google Analytics tag, by comparison, is firing correctly and sending live data.
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card bad">
+      <div class="l">Meta pixel</div>
+      <div class="v">Script loads. Zero events reach facebook.com/tr.</div>
+    </div>
+    <div class="compare-card good">
+      <div class="l">Google Analytics</div>
+      <div class="v">Firing correctly. Live collect requests confirmed.</div>
+    </div>
+  </div>
+
+  <div class="note">This matters more for CupKings than most stores. Aluminium party cups are impulse-buy and seasonal, EOFY sale, beer pong bundles, that kind of traffic converts fast or not at all. Without real pixel signal, Meta's algorithm is optimizing blind, no matter how good the targeting or creative is.</div>
+</section>
+
+<section>
+  <div class="sec-label"><span class="sec-num">2</span><h2>The order I'd actually move in</h2></div>
+  <p class="body">Fix what's being measured before touching budget or creative, same discipline every time.</p>
+
+  <div class="frame-list">
+    <div class="frame-item">
+      <div class="frame-chip">01</div>
+      <div class="frame-body">
+        <div class="t">Reconnect the pixel properly through Shopify's Meta channel</div>
+        <div class="d">Re-verify the pixel and layer in Conversions API so purchase events keep reporting even when a browser blocks the client-side pixel, common on mobile Safari and iOS traffic, which is a large share of impulse party-supply buyers.</div>
+      </div>
+    </div>
+    <div class="frame-item">
+      <div class="frame-chip">02</div>
+      <div class="frame-body">
+        <div class="t">Verify in Events Manager before spending a dollar on ads</div>
+        <div class="d">Confirm PageView, ViewContent, AddToCart, and Purchase are actually landing in Meta's Events Manager with matched event quality, not just assumed working because the script tag is present.</div>
+      </div>
+    </div>
+    <div class="frame-item">
+      <div class="frame-chip">03</div>
+      <div class="frame-body">
+        <div class="t">Build the catalog for Dynamic Ads once signal is real</div>
+        <div class="d">With Colour and Pack Size variants (6, 12, 20, 40 cup packs), a synced product catalog lets Meta retarget the exact variant someone viewed, but only once real conversion signal exists to optimize against.</div>
+      </div>
+    </div>
+    <div class="frame-item">
+      <div class="frame-chip">04</div>
+      <div class="frame-body">
+        <div class="t">Then, and only then, judge campaign structure and budget</div>
+        <div class="d">Awareness for cold beer-pong and party audiences, retargeting for cart abandoners, a separate push around the eco angle (aluminium versus 500 billion single-use plastic cups a year), each judged on real numbers once the pixel is actually reporting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><span class="sec-num">3</span><h2>Meta Ads accounts I've actually run</h2></div>
+  <p class="body">Real Ads Manager screenshots, real spend, full-funnel structure, not a single-campaign account.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="l">US therapist lead gen, account takeover</div><div class="v">$20 per lead</div><div class="s">Inherited a Meta account with high cost and irrelevant leads, rebuilt the lead magnet funnel, cost down, leads relevant, client happy</div></div>
+    <div class="stat-card"><div class="l">REsimpli, full funnel</div><div class="v">1.15M reach</div><div class="s">Awareness to retargeting ($0.18-$1.77/view) to sales, 169 completed registrations at $58.39 each</div></div>
+    <div class="stat-card"><div class="l">Multi-vertical lead gen</div><div class="v">Rs842,798 spend</div><div class="s">68 campaigns managed, leads from Rs101.95 to Rs563.03 depending on vertical</div></div>
+    <div class="stat-card"><div class="l">Canada lead gen (CNS)</div><div class="v">$18.34-$44.62</div><div class="s">Per website lead, Highest Volume bidding on daily budgets</div></div>
+  </div>
+
+  <div class="note">The therapist account is the closest parallel to this one: I took over a Meta account where the pixel, branding, and audience were all already built, exactly the state yours would be in once the tracking gap is fixed, and the actual work was tightening the funnel until cost per lead came down and quality went up. Weekly reporting I'd send here: spend, results, cost per result, and the one thing that changes next week.</div>
+</section>
+
+<footer>
+  Prepared by <b>Usman</b>, Meta Ads specialist, for the Meta Ads Manager role at CupKings.
+</footer>
+
+</div>
+</body>
+</html>
